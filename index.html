@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0a0a1a">
 <title>Neon Match 10</title>
+
+<!-- Google Sign-In Library -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 /* ============================================
    CSS DEĞİŞKENLERİ - TEMA SİSTEMİ
@@ -409,6 +412,202 @@ body::after {
     border-color: var(--accent-primary);
     box-shadow: 0 0 20px var(--glow-color);
     transform: scale(1.03);
+}
+
+/* ============================================
+   GOOGLE SIGN-IN UI
+   ============================================ */
+.google-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+.google-section h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.google-section .status-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.google-account-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.google-photo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-primary);
+    box-shadow: 0 0 10px var(--glow-color);
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.google-photo-fallback {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-primary);
+    box-shadow: 0 0 10px var(--glow-color);
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    color: #fff;
+    font-weight: 800;
+}
+
+.google-account-details {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.google-account-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.google-account-email {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.google-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    border-radius: 8px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Google butonu - markaya uygun */
+.btn-google {
+    width: 100%;
+    padding: 14px 20px;
+    background: #fff;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-google:hover, .btn-google:active {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(66, 133, 244, 0.4);
+    background: #f8f9fa;
+}
+
+.btn-google:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-google-disconnect {
+    background: rgba(255, 51, 102, 0.15);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    font-weight: 600;
+}
+
+.btn-google-disconnect:hover, .btn-google-disconnect:active {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 0 4px 20px var(--danger);
+}
+
+/* Google logo SVG */
+.google-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Google ile bağlı kullanıcı için profile avatar düzenlemesi */
+.avatar-display.google-avatar {
+    background: linear-gradient(135deg, #4285f4, #34a853, #fbbc04, #ea4335);
+    padding: 4px;
+    overflow: hidden;
+}
+
+.avatar-display.google-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Bağlantı sırasında loading durumu */
+.google-loading {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-top-color: #4285f4;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Senkronizasyon göstergesi */
+.sync-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    color: var(--success);
+    margin-left: 6px;
 }
 
 /* ============================================
@@ -2000,6 +2199,22 @@ body::after {
             <div class="progress-text" id="progressText">0 / 100</div>
         </div>
         
+        <!-- Google Bağlantı Bölümü -->
+        <div class="google-section" id="googleSection">
+            <h3>
+                <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Google Hesabı
+            </h3>
+            <div id="googleSectionContent">
+                <!-- Dinamik içerik buraya gelecek -->
+            </div>
+        </div>
+        
         <div class="glass-panel">
             <h3 style="margin-bottom:12px;">Avatar Seç</h3>
             <div class="avatar-grid" id="avatarGrid"></div>
@@ -2361,7 +2576,171 @@ let userData = {
     ownedThemes: ['neon'],
     savedGame: null,
     maxLevel: 1,               // Ulaşılan en yüksek seviye
+    // Google bağlantısı
+    googleConnected: false,    // Google ile bağlı mı?
+    googleId: null,            // Google kullanıcı ID'si
+    googleEmail: null,         // Google e-posta
+    googleName: null,          // Google adı
+    googlePicture: null,       // Google profil fotoğrafı URL'i
 };
+
+// ============================================
+// GOOGLE SIGN-IN MODÜLÜ
+// ============================================
+
+// ⚠️ ÖNEMLİ: Burayı kendi Google Client ID'n ile değiştir
+// Detaylar: GOOGLE_KURULUM.md dosyasına bak
+const GOOGLE_CLIENT_ID = '42147706818-skp9ehhpsltt7vb53irokusn6mkqkmg9.apps.googleusercontent.com';
+
+let googleInitialized = false;
+
+// Google API yüklenince çağrılır
+function initGoogleSignIn() {
+    if (typeof google === 'undefined' || !google.accounts || !google.accounts.id) {
+        // API henüz yüklenmemiş, biraz bekle ve tekrar dene
+        setTimeout(initGoogleSignIn, 500);
+        return;
+    }
+    
+    if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com') {
+        console.warn('⚠️ Google Client ID ayarlanmamış. Lütfen GOOGLE_KURULUM.md dosyasını okuyun.');
+        return;
+    }
+    
+    try {
+        google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredentialResponse,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+        });
+        googleInitialized = true;
+        console.log('✅ Google Sign-In hazır');
+    } catch (e) {
+        console.error('Google Sign-In başlatılamadı:', e);
+    }
+}
+
+// Google'dan giriş yanıtı geldiğinde
+function handleGoogleCredentialResponse(response) {
+    try {
+        // JWT token'ı decode et (base64)
+        const payload = decodeJwt(response.credential);
+        
+        if (!payload) {
+            showToast('❌ Google girişi başarısız', 'error');
+            return;
+        }
+        
+        // Kullanıcı bilgilerini kaydet
+        userData.googleConnected = true;
+        userData.googleId = payload.sub;
+        userData.googleEmail = payload.email;
+        userData.googleName = payload.name;
+        userData.googlePicture = payload.picture;
+        
+        // Google'dan gelen ismi kullan
+        userData.name = payload.name || 'Oyuncu';
+        
+        saveUserData();
+        playSound('win');
+        showToast(`👋 Hoş geldin, ${payload.given_name || payload.name}!`, 'success');
+        
+        // Profil ekranı açıksa güncelle
+        if (document.getElementById('profileScreen').classList.contains('active')) {
+            renderProfile();
+        }
+    } catch (e) {
+        console.error('Google credential işlenemedi:', e);
+        showToast('❌ Google girişi başarısız', 'error');
+    }
+}
+
+// JWT token'ı çözmek için yardımcı fonksiyon (sadece okunur, doğrulama yok)
+// NOT: Üretim ortamında sunucu tarafında doğrulama gerekir, ama bu istemci-tarafı oyunda yeterli
+function decodeJwt(token) {
+    try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(
+            atob(base64).split('').map(c => 
+                '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+            ).join('')
+        );
+        return JSON.parse(jsonPayload);
+    } catch (e) {
+        return null;
+    }
+}
+
+// Google ile giriş yap butonu
+function signInWithGoogle() {
+    initAudio();
+    playSound('button');
+    
+    if (!googleInitialized) {
+        showToast('⏳ Google bağlanıyor, lütfen bekle...', 'warning');
+        // Tekrar dene
+        initGoogleSignIn();
+        setTimeout(() => {
+            if (googleInitialized) {
+                google.accounts.id.prompt();
+            } else {
+                showGoogleNotConfiguredMessage();
+            }
+        }, 1000);
+        return;
+    }
+    
+    if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com') {
+        showGoogleNotConfiguredMessage();
+        return;
+    }
+    
+    // One Tap prompt göster (yoksa native popup'a düşer)
+    google.accounts.id.prompt((notification) => {
+        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            // One Tap çalışmadıysa, butonu zaten görünür - oturum açacak
+            console.log('One Tap gösterilemedi, kullanıcı butona basacak');
+        }
+    });
+}
+
+// Yapılandırma yapılmamışsa kullanıcıya bilgi ver
+function showGoogleNotConfiguredMessage() {
+    showConfirm(
+        '🔧 Google Bağlantısı Kurulmamış',
+        'Geliştirici, Google Client ID ayarlamamış. Yine de oyunu misafir olarak oynayabilirsin. Detaylar için GOOGLE_KURULUM.md dosyasına bakın.',
+        () => {}
+    );
+}
+
+// Google bağlantısını kes
+function disconnectGoogle() {
+    showConfirm(
+        'Bağlantıyı Kes',
+        'Google hesabını bağlantısını kesmek istediğinden emin misin? Oyun ilerlemen kayıtlı kalacak.',
+        () => {
+            // Google revoke (opsiyonel)
+            if (googleInitialized && userData.googleEmail) {
+                try {
+                    google.accounts.id.revoke(userData.googleEmail, () => {});
+                } catch(e) {}
+            }
+            
+            userData.googleConnected = false;
+            userData.googleId = null;
+            userData.googleEmail = null;
+            userData.googleName = null;
+            userData.googlePicture = null;
+            // İsim varsayılana dönmesin, kalsın
+            saveUserData();
+            playSound('button');
+            showToast('🔌 Google bağlantısı kesildi', 'success');
+            renderProfile();
+        }
+    );
+}
 
 // ============================================
 // LOCALSTORAGE - KAYIT SİSTEMİ
@@ -2579,9 +2958,17 @@ function renderGameHeader() {
         `;
     } else {
         // 1v1: round galibiyetleri + bu roundun skoru
+        // Google bağlıysa kullanıcının kısa adını göster
+        const p1Display = userData.googleConnected && userData.googleName 
+            ? userData.googleName.split(' ')[0].substring(0, 8)
+            : 'P1';
+        const p1Avatar = userData.googleConnected && userData.googlePicture
+            ? `<img src="${userData.googlePicture}" style="width:18px;height:18px;border-radius:50%;vertical-align:middle;" alt="">`
+            : userData.avatar;
+        
         header.innerHTML = `
             <div class="score-box ${gameState.currentPlayer === 1 ? 'active-player' : ''}" id="p1Box">
-                <div class="score-name">${userData.avatar} P1</div>
+                <div class="score-name">${p1Avatar} ${escapeHtml(p1Display)}</div>
                 <div class="score-value">${gameState.player1Score}</div>
                 <div class="round-wins">🏆 ${gameState.p1RoundWins}/${gameState.roundsToWin}</div>
             </div>
@@ -3496,7 +3883,16 @@ function resetCurrentGame() {
 // PROFİL EKRANI RENDER
 // ============================================
 function renderProfile() {
-    document.getElementById('profileAvatar').textContent = userData.avatar;
+    // Google bağlıysa Google fotoğrafını/adını öncelikli göster
+    const avatarEl = document.getElementById('profileAvatar');
+    if (userData.googleConnected && userData.googlePicture) {
+        avatarEl.classList.add('google-avatar');
+        avatarEl.innerHTML = `<img src="${userData.googlePicture}" alt="${userData.name}" onerror="this.parentElement.innerHTML='${userData.avatar}'; this.parentElement.classList.remove('google-avatar');">`;
+    } else {
+        avatarEl.classList.remove('google-avatar');
+        avatarEl.innerHTML = userData.avatar;
+    }
+    
     document.getElementById('profileName').textContent = userData.name;
     document.getElementById('profileCoins').textContent = userData.coins;
     document.getElementById('profileScore').textContent = userData.totalScore;
@@ -3531,11 +3927,67 @@ function renderProfile() {
         opt.addEventListener('click', () => {
             playSound('button');
             userData.avatar = av;
+            // Google fotoğrafı yerine emoji avatar seçilince Google görselini bırak
             saveUserData();
             renderProfile();
         });
         grid.appendChild(opt);
     });
+    
+    // Google bağlantı bölümünü render et
+    renderGoogleSection();
+}
+
+// Google bağlantı bölümünü çiz
+function renderGoogleSection() {
+    const content = document.getElementById('googleSectionContent');
+    if (!content) return;
+    
+    if (userData.googleConnected) {
+        // Bağlı durumdaki görünüm
+        const photoHtml = userData.googlePicture
+            ? `<img src="${userData.googlePicture}" alt="Profil" class="google-photo" onerror="this.outerHTML='<div class=\\'google-photo-fallback\\'>${(userData.googleName || 'G')[0].toUpperCase()}</div>'">`
+            : `<div class="google-photo-fallback">${(userData.googleName || 'G')[0].toUpperCase()}</div>`;
+        
+        content.innerHTML = `
+            <div class="google-account-info">
+                ${photoHtml}
+                <div class="google-account-details">
+                    <div class="google-account-name">${escapeHtml(userData.googleName || 'Google Kullanıcısı')}</div>
+                    <div class="google-account-email">${escapeHtml(userData.googleEmail || '')}</div>
+                    <div class="google-badge">✓ Bağlı</div>
+                </div>
+            </div>
+            <button class="btn-google btn-google-disconnect" onclick="disconnectGoogle()">
+                🔌 Bağlantıyı Kes
+            </button>
+        `;
+    } else {
+        // Bağlı değil
+        content.innerHTML = `
+            <p class="status-text">
+                Google hesabınla bağlanarak profilini kişiselleştir.<br>
+                <strong style="color:var(--text-primary);">Profil fotoğrafın ve adın otomatik gelir.</strong>
+            </p>
+            <button class="btn-google" onclick="signInWithGoogle()">
+                <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Google ile Bağlan
+            </button>
+        `;
+    }
+}
+
+// HTML enjeksiyonunu önlemek için
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 function getCurrentLeague() {
@@ -3553,6 +4005,13 @@ function getCurrentLeague() {
 function openNameModal() {
     initAudio();
     playSound('button');
+    
+    // Google ile bağlıysa isim değiştirilemez
+    if (userData.googleConnected) {
+        showToast('🔒 Google bağlıyken isim değiştirilemez', 'warning');
+        return;
+    }
+    
     document.getElementById('nameInput').value = userData.name;
     const desc = document.getElementById('nameModalDesc');
     if (userData.nameChangeCount === 0) {
@@ -3699,6 +4158,9 @@ function init() {
     // Touch için audio context init
     document.addEventListener('click', initAudio, { once: true });
     document.addEventListener('touchstart', initAudio, { once: true });
+    
+    // Google Sign-In'i başlat (script async yüklendiği için biraz bekle)
+    setTimeout(initGoogleSignIn, 500);
     
     // Sayfa kapatılırken oyunu kaydet
     window.addEventListener('beforeunload', () => {
